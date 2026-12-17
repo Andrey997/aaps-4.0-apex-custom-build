@@ -80,6 +80,13 @@ internal fun SibionicsSettingsBlocks(plugin: SibionicsPlugin, record: SibionicsR
                 plugin.setAlgorithm(model, it)
             }
             Text(stringResource(R.string.sibionics_sensor_calibration_summary), style = MaterialTheme.typography.bodySmall)
+            if (calibrated && plugin.aapsCalibrationActive()) {
+                Text(
+                    stringResource(R.string.sibionics_sensor_calibration_paused),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
         }
     }
 

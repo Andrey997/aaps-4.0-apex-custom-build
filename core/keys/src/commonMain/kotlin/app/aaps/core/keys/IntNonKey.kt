@@ -9,5 +9,7 @@ enum class IntNonKey(
 ) : IntNonPreferenceKey {
 
     ObjectivesManualEnacts("ObjectivesmanualEnacts", 0),
-    TddCycleOffset("tdd_cycle_offset", 0)
+    TddCycleOffset("tdd_cycle_offset", 0),
+    /** Height of the BG graph of the large skin in dp; 0 fills the first screen. */
+    OverviewSkinBgHeight("overview_skin_bg_height", 0)
 }

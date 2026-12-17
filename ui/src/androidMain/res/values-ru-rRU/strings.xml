@@ -207,6 +207,33 @@
     <string name="clone_label">Клонировать</string>
     <string name="a11y_bg_graph_summary" comment="Screen-reader description of the glucose graph, which is drawn and so cannot be read otherwise. %1$s=the recent glucose values newest first, already joined and carrying their unit, %2$s=insulin on board with its label, %3$s=carbs on board with its label. Example: Glucose graph. Recent values 7.2, 7.0, 6.8. IOB: 1.20 U. COB: 45 g">График глюкозы. Последние значения %1$s. %2$s. %3$s</string>
     <string name="a11y_show_controls" comment="Screen-reader action of the overview that brings back the top bar, menu and toolbar on a short screen, where they hide by themselves.">Показать элементы управления</string>
+    <string name="skin_just_now">только что</string>
+    <string name="skin_isf_change">%1$s→%2$s</string>
+    <string name="skin_tile_target">Цель</string>
+    <string name="skin_tile_sensitivity">Чувств.</string>
+    <string name="skin_time_range">%1$s–%2$s</string>
+    <string name="skin_two_values">%1$s · %2$s</string>
+    <string name="skin_more_actions">Другие действия</string>
+    <string name="skin_tile_tbr">ВБС</string>
+    <string name="skin_loop_title_at">Решение петли · %1$s</string>
+    <string name="skin_loop_why">Почему</string>
+    <string name="skin_loop_inputs">Входные данные</string>
+    <string name="skin_loop_no_change">без изменений</string>
+    <string name="skin_loop_delta">Δ 5 мин</string>
+    <string name="skin_loop_sensitivity">Чувствит.</string>
+    <string name="skin_loop_ratio">×%1$s</string>
+    <string name="skin_loop_none">Рядом с этим временем решения петли нет</string>
+    <string name="skin_loop_constraints">Ограничения</string>
+    <string name="skin_loop_brief" comment="Short line while the finger moves over the graph. 1: temp basal asked for (rate or percent). 2: SMB in units. SMB is a name, keep it.">ВБС %1$s · SMB %2$s</string>
+    <string name="skin_profile_now" comment="Profile sheet of the large main screen look: the profile running now. 1: profile name.">сейчас: %1$s</string>
+    <string name="skin_profile_percent_hint" comment="Profile sheet of the large main screen look, under the percent">Базал и коэффициенты профиля умножаются на процент.</string>
+    <string name="skin_profile_percent" comment="Profile sheet of the large main screen look: name over the percent of the profile">Процент</string>
+    <string name="skin_profile_no_end" comment="Profile sheet of the large main screen look: the profile switch has no end time">без срока</string>
+    <string name="skin_profile_apply" comment="Profile sheet of the large main screen look: button that switches the profile. 1: percent, as 90%">Применить %1$s</string>
+    <string name="skin_carbs_needed" comment="Note on the COB tile of the large main screen look: carbs still needed. 1: grams.">+%1$d г</string>
+    <string name="skin_series_on_bg">На графике сахара</string>
+    <string name="skin_series_below">Графики ниже</string>
+    <string name="skin_series_treatments">Болюсы и углеводы</string>
     <string name="a11y_notifications" comment="Screen-reader name of the notification button on the main screen. %1$d=number of notifications. Example: Notifications: 3">Уведомления: %1$d</string>
     <string name="a11y_tt_none" comment="Screen-reader state of the temp target chip when no temp target is running; the chip then shows the profile target.">нет временной цели, цель профиля</string>
     <string name="a11y_tt_adjusted" comment="Screen-reader state of the temp target chip when the loop has changed the target; on screen this is only a colour.">изменено циклом</string>

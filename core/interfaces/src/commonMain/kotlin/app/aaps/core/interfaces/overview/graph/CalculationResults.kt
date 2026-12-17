@@ -379,7 +379,9 @@ data class ProfileDisplayData(
     val percentage: Int = 100,           // Profile percentage (100 = no change)
     val timestamp: Long,                 // When profile switch started (for progress)
     val duration: Long,                  // Profile switch duration in ms (0 if permanent)
-    val originalPsId: Long? = null       // PS id that created the current EPS (for scene tracking)
+    val originalPsId: Long? = null,      // PS id that created the current EPS (for scene tracking)
+    /** The name of the profile alone, without the percent and the time shift */
+    val originalName: String = ""
 )
 
 /**
@@ -419,7 +421,9 @@ data class TbrDisplayData(
     val timestamp: Long,                 // When TBR started (0 if none)
     val duration: Long,                  // TBR duration in ms (0 if none)
     /** The running rate as a share of the profile basal, in %, or null with no TBR or a profile basal of 0 */
-    val percent: Int? = null
+    val percent: Int? = null,
+    /** The rate the pump gives now in U/h: the temp basal while one runs, else the profile basal; null with no profile */
+    val rate: Double? = null
 )
 
 // ============================================================================

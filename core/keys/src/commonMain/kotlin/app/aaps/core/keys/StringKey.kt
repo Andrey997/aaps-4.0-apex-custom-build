@@ -110,6 +110,17 @@ enum class StringKey(
         ),
         defaultedBySM = true
     ),
+    OverviewSkin(
+        key = "overview_skin",
+        defaultValue = "standard",
+        title = KeysStrings.pref_title_overview_skin,
+        summary = KeysStrings.pref_summary_overview_skin,
+        preferenceType = PreferenceType.LIST,
+        entriesRefs = mapOf(
+            "standard" to KeysStrings.overview_skin_standard,
+            "large" to KeysStrings.overview_skin_large
+        )
+    ),
 
     AapsDirectoryUri(key = "aaps_directory", defaultValue = "", title = KeysStrings.pref_title_aaps_directory),
 

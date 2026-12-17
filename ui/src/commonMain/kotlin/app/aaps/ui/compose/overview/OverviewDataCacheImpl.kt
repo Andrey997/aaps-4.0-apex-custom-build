@@ -730,7 +730,8 @@ class OverviewDataCacheImpl(
             percentage = percentage,
             timestamp = timestamp,
             duration = duration,
-            originalPsId = (profile as? ProfileSealed.EPS)?.value?.originalPsId
+            originalPsId = (profile as? ProfileSealed.EPS)?.value?.originalPsId,
+            originalName = profileFunction.getOriginalProfileName()
         )
     }
 
@@ -791,7 +792,8 @@ class OverviewDataCacheImpl(
             duration = activeTb?.duration ?: 0L,
             // From the actual rate and the profile basal, so it is the same for pumps that set a TBR
             // in % and in U/h
-            percent = if (state != TbrState.NONE && basalData.basal > 0.0) (basalData.tempBasalAbsolute / basalData.basal * 100).roundToInt() else null
+            percent = if (state != TbrState.NONE && basalData.basal > 0.0) (basalData.tempBasalAbsolute / basalData.basal * 100).roundToInt() else null,
+            rate = if (basalData.isTempBasalRunning) basalData.tempBasalAbsolute else basalData.basal
         )
     }
 

@@ -309,7 +309,7 @@ class SibionicsPlugin(
             record = record,
             registry = registry,
             listener = listener,
-            anchorSource = AapsCalibrationAnchorSource(persistenceLayer),
+            anchorSource = AapsCalibrationAnchorSource(persistenceLayer, ::aapsCalibrationActive),
         ).also { it.start() }
         (watchdog ?: SibionicsWatchdog(context) {
             manager?.watchdogTick()
@@ -397,6 +397,13 @@ class SibionicsPlugin(
 
     internal fun sensorCalibration(): Boolean =
         activeRecord()?.let { registry.loadAlgorithmSelection(it.sensorId).calibrationEnabled } ?: false
+
+    /**
+     * True when a calibration plugin of AAPS is selected (any but the default "No calibration").
+     * Then the integrated calibration of the sensor is paused, so the two corrections do not stack.
+     */
+    internal fun aapsCalibrationActive(): Boolean =
+        (activePlugin.activeCalibration as? PluginBase)?.pluginDescription?.defaultPlugin == false
 
     internal fun autoSensitivity(): Float? =
         activeRecord()?.let { record ->

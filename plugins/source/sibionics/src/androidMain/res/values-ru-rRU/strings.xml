@@ -52,7 +52,8 @@
     <string name="sibionics_algorithm_model_summary">Штатный — это алгоритм производителя, он выбран по умолчанию. Остальные модели заново оценивают сигнал сенсора и предназначены для опытных пользователей.</string>
     <string name="sibionics_algorithm_section">Алгоритм сенсора</string>
     <string name="sibionics_sensor_calibration">Встроенная калибровка сенсора (для опытных)</string>
-    <string name="sibionics_sensor_calibration_summary">Использует собственную встроенную калибровку сенсора. Не включайте её, пока работает линейная калибровка AAPS: поправки сложатся.</string>
+    <string name="sibionics_sensor_calibration_summary">Использует собственную встроенную калибровку сенсора. Пока в AAPS выбран плагин калибровки, она приостановлена, чтобы поправки не сложились.</string>
+    <string name="sibionics_sensor_calibration_paused">Приостановлена: в AAPS выбран плагин калибровки, он и поправляет значения.</string>
     <string name="sibionics_sensitivity_override_title">Задать чувствительность сенсора вручную</string>
     <string name="sibionics_sensitivity_override_summary">Для опытных. Значение масштабирует сигнал сенсора; 1.00 его не меняет. «Авто» берёт чувствительность из кода сенсора.</string>
     <string name="sibionics_sensitivity_value">Чувствительность</string>

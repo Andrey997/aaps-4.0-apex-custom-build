@@ -129,7 +129,23 @@ The base is [AndroidAPS 4.0.1](https://github.com/nightscout/AndroidAPS). Added:
 
 - **Apex pump** — a Bluetooth pump driver (module `pump/apex`).
 - **Sibionics** — a direct link to Sibionics sensors with no other app
-  (module `plugins/source/sibionics`).
+  (module `plugins/source/sibionics`), with the sensor's own calibration. While another
+  calibration plugin is selected in AAPS, the Sibionics calibration is paused and the plugin
+  screen says so: two calibrations are never added up.
+- **JugglucoNG calibration** — the calibration algorithms of JugglucoNG as an AAPS calibration
+  plugin (module `plugins/calibration`). Its own screen with the calibration points, and a notice
+  about the gap after a sensor change. The correction is kept within ±3 mmol/L (54 mg/dL);
+  a switch turns this limit off.
+- **Custom main screen** — a second look of the main screen: Settings → "Main screen look" →
+  "Custom". It has every function of the standard screen, only the look is different:
+  - a large BG value in a dial with zones, tiles for IOB, COB, basal, loop, sensitivity and
+    deltas, and on top the profile and the target, marked when they are changed;
+  - a graph with a scale that fits the data; boluses over the curve, carbs under it, a mark
+    grows with the dose; the basal on its own scale with the highest rate written on it;
+  - a belt of events under the graph: profile switch, cannula and sensor change, notes,
+    exercise, loop mode; a tap shows a card with the details;
+  - the loop decision on a long press on the graph, the profile sheet with an edit button;
+  - your own quick launch buttons at the bottom.
 - **Russian translation** — extended and fixed; the objective questions are translated.
 - **Glucose sources** — the user can vouch for a source that AAPS does not know.
 - **RileyLink** — the RileyLink battery is shown next to the pump battery.
@@ -147,9 +163,11 @@ The base is [AndroidAPS 4.0.1](https://github.com/nightscout/AndroidAPS). Added:
   - the port to AAPS — Vladimir Yashin (JetFoxy), <https://github.com/JetFoxy/AndroidAPS-1>,
     branch `feature/sibionics-native-source`;
   - the move to 4.0.1, the pairing wizard and the plugin screen — russoturisto2026-create.
+- **JugglucoNG calibration** — the algorithms of JugglucoNG, <https://github.com/ctqvva/JugglucoNG>,
+  GPL-3.0; the AAPS plugin — russoturisto2026-create.
 
   In detail, with the list of changes: [plugins/source/sibionics/NOTICE](plugins/source/sibionics/NOTICE).
-- **The other changes and the build** — russoturisto2026-create.
+- **The custom main screen, the other changes and the build** — russoturisto2026-create.
 
 ## License
 

@@ -41,6 +41,7 @@ import app.aaps.ui.compose.treatmentsSheet.TreatmentViewModel
 import app.aaps.ui.search.BuiltInSearchables
 import app.aaps.ui.search.SearchIndexEntry
 import app.aaps.ui.search.SearchViewModel
+import app.aaps.ui.compose.profileManagement.viewmodels.ProfileManagementViewModel
 
 /**
  * The overview - the app's home screen - assembled once for every platform.
@@ -96,6 +97,8 @@ fun OverviewScreen(
     appName: String,
     // Navigation, which the platform routes because it holds the controller
     onNavigate: (NavigationRequest) -> Unit,
+    profileSwitch: ProfileManagementViewModel? = null,
+    withProfileProtection: (() -> Unit) -> Unit = {},
     onSearchResultClick: (SearchIndexEntry) -> Unit,
     onNotificationActionClick: (AapsNotification) -> Unit,
     onQuickLaunchActionClick: (QuickLaunchAction) -> Unit,
@@ -202,6 +205,8 @@ fun OverviewScreen(
         onDismissSearchHardwarePump = { searchViewModel.dismissHardwarePump() },
         onMenuClick = { mainViewModel.openDrawer() },
         onNavigate = onNavigate,
+        profileSwitch = profileSwitch,
+        withProfileProtection = withProfileProtection,
         onDrawerClosed = { mainViewModel.closeDrawer() },
         onAboutDialogDismiss = { mainViewModel.setShowAboutDialog(false) },
         onOpenBatteryHelp = if (mainViewModel.showBatteryHelp) ({ mainViewModel.openBatteryHelp() }) else null,

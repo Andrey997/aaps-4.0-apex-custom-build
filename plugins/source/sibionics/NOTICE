@@ -85,6 +85,9 @@ as in the port. Changed:
 - An alarm a chosen number of hours before the end of the sensor, for the
   types with a known lifetime.
 - Russian translation of the plugin strings.
+- Sensor integrated calibration: paused while a calibration plugin of AAPS
+  (any but "No calibration") is selected, so the two corrections do not
+  stack. The plugin screen says so.
 
 Copyright
 ---------

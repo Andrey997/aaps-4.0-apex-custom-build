@@ -80,6 +80,9 @@ import app.aaps.ui.compose.quickLaunch.QuickLaunchSerializer
 import app.aaps.ui.compose.quickLaunch.ResolvedQuickLaunchItem
 import app.aaps.ui.compose.scenes.SceneIcons
 import app.aaps.ui.compose.scenes.revertSummaries
+import app.aaps.ui.compose.skin.LoopDecision
+import app.aaps.ui.compose.skin.nearestTo
+import app.aaps.ui.compose.skin.toLoopDecision
 import app.aaps.ui.compose.tempTarget.toTTPresetsWithDisplayName
 import app.aaps.ui.compose.wizardDialog.showWizardBolusConfirmation
 import dev.zacsweers.metro.AppScope
@@ -237,6 +240,11 @@ class MainViewModel(
             showMaintenanceSheet = ev.showMaintenanceSheet,
             isProfileLoaded = chip.isProfileLoaded,
             profileName = chip.profileName,
+            profileOriginalName = chip.profileOriginalName,
+            profilePercentage = chip.profilePercentage,
+            profileRemaining = chip.profileRemaining,
+            tempTargetValue = chip.tempTargetValue,
+            tempTargetRemaining = chip.tempTargetRemaining,
             profilePsId = chip.profilePsId,
             isProfileModified = chip.isProfileModified,
             profileProgress = chip.profileProgress,
@@ -253,6 +261,7 @@ class MainViewModel(
             tbrState = chip.tbrState,
             tbrText = chip.tbrText,
             tbrProgress = chip.tbrProgress,
+            basalRate = chip.basalRate,
             smbEnabled = ev.smbEnabled
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MainUiState())
@@ -310,9 +319,13 @@ class MainViewModel(
             (elapsed.toFloat() / ttData.duration.toFloat()).coerceIn(0f, 1f)
         } else 0f
 
+        // How long the temp target still runs, empty when it has no end
+        val ttRemaining = if (ttData != null && !ttExpired && ttIsFinite) {
+            dateUtil.untilString(ttData.timestamp + ttData.duration, rh, withParentheses = false)
+        } else ""
         val ttText = if (ttData != null && !ttExpired) {
             if (ttIsFinite) {
-                rh.gs(InterfacesStrings.value_with_detail, ttData.targetRangeText, dateUtil.untilString(ttData.timestamp + ttData.duration, rh, withParentheses = false))
+                rh.gs(InterfacesStrings.value_with_detail, ttData.targetRangeText, ttRemaining)
             } else {
                 ttData.targetRangeText
             }
@@ -324,9 +337,14 @@ class MainViewModel(
             (elapsed.toFloat() / profileData.duration.toFloat()).coerceIn(0f, 1f)
         } else 0f
 
+        // How long a temporary profile switch still runs, empty when it has no end
+        val profileRemaining = if (profileData != null && profileData.duration > 0 && !profileExpired) {
+            dateUtil.untilString(profileData.timestamp + profileData.duration, rh, withParentheses = false)
+        } else ""
+
         val profileText = if (profileData != null && profileData.profileName.isNotEmpty()) {
             if (profileData.duration > 0 && !profileExpired) {
-                rh.gs(InterfacesStrings.value_with_detail, profileData.profileName, dateUtil.untilString(profileData.timestamp + profileData.duration, rh, withParentheses = false))
+                rh.gs(InterfacesStrings.value_with_detail, profileData.profileName, profileRemaining)
             } else {
                 profileData.profileName
             }
@@ -357,10 +375,15 @@ class MainViewModel(
         return ChipState(
             isProfileLoaded = profileData?.isLoaded ?: false,
             profileName = profileText,
+            profileOriginalName = profileData?.originalName.orEmpty(),
+            profilePercentage = profileData?.percentage ?: 100,
+            profileRemaining = profileRemaining,
             profilePsId = profileData?.originalPsId ?: 0,
             isProfileModified = profileData?.isModified ?: false,
             profileProgress = profileProgress,
             tempTargetText = ttText,
+            tempTargetValue = if (ttData != null && !ttExpired) ttData.targetRangeText else "",
+            tempTargetRemaining = ttRemaining,
             tempTargetState = if (ttExpired) TempTargetChipState.None
             else ttData?.state?.toChipState() ?: TempTargetChipState.None,
             tempTargetProgress = ttProgress,
@@ -373,7 +396,9 @@ class MainViewModel(
             runningModeRecordId = if (rmExpired) 0 else rmData?.recordId ?: 0,
             tbrState = if (tbrExpired) TbrState.NONE else tbrData?.state ?: TbrState.NONE,
             tbrText = tbrText,
-            tbrProgress = tbrProgress
+            tbrProgress = tbrProgress,
+            // An expired temp basal is read again; until then its rate is not shown
+            basalRate = if (tbrExpired) null else tbrData?.rate
         )
     }
 
@@ -698,6 +723,15 @@ class MainViewModel(
         }
     }
 
+    /**
+     * The loop's decision nearest to [timestamp], within [LOOP_DECISION_WINDOW_MS] on both sides, or null.
+     * The loop runs right after a reading, so the decision for a reading is a bit newer than the reading.
+     */
+    suspend fun loopDecisionAt(timestamp: Long): LoopDecision? =
+        persistenceLayer.getApsResults(timestamp - LOOP_DECISION_WINDOW_MS, timestamp + LOOP_DECISION_WINDOW_MS)
+            .nearestTo(timestamp)
+            ?.toLoopDecision()
+
     fun showTbrInfo() {
         viewModelScope.launch {
             val activeTb = persistenceLayer.getTemporaryBasalActiveAt(dateUtil.now())
@@ -925,10 +959,15 @@ private data class EventState(
 private data class ChipState(
     val isProfileLoaded: Boolean = false,
     val profileName: String = "",
+    val profileOriginalName: String = "",
+    val profilePercentage: Int = 100,
+    val profileRemaining: String = "",
     val profilePsId: Long = 0,
     val isProfileModified: Boolean = false,
     val profileProgress: Float = 0f,
     val tempTargetText: String = "",
+    val tempTargetValue: String = "",
+    val tempTargetRemaining: String = "",
     val tempTargetState: TempTargetChipState = TempTargetChipState.None,
     val tempTargetProgress: Float = 0f,
     val tempTargetReason: TT.Reason? = null,
@@ -940,5 +979,9 @@ private data class ChipState(
     val runningModeRecordId: Long = 0,
     val tbrState: TbrState = TbrState.NONE,
     val tbrText: String = "",
-    val tbrProgress: Float = 0f
+    val tbrProgress: Float = 0f,
+    val basalRate: Double? = null
 )
+
+/** How far from a reading the loop decision for it is looked for, on both sides. */
+private const val LOOP_DECISION_WINDOW_MS = 5 * 60_000L

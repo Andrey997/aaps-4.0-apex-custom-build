@@ -222,6 +222,37 @@
     <string name="clone_label">Clone</string>
     <string name="a11y_bg_graph_summary" comment="Screen-reader description of the glucose graph, which is drawn and so cannot be read otherwise. %1$s=the recent glucose values newest first, already joined and carrying their unit, %2$s=insulin on board with its label, %3$s=carbs on board with its label. Example: Glucose graph. Recent values 7.2, 7.0, 6.8. IOB: 1.20 U. COB: 45 g">Glucose graph. Recent values %1$s. %2$s. %3$s</string>
     <string name="a11y_show_controls" comment="Screen-reader action of the overview that brings back the top bar, menu and toolbar on a short screen, where they hide by themselves.">Show controls</string>
+    <string name="skin_just_now" comment="Under the BG dial when the reading came less than a minute ago.">just now</string>
+    <string name="skin_isf_change" comment="ISF of the profile and the ISF the algorithm uses now, in a small tile. Keep it short.">%1$s→%2$s</string>
+    <string name="skin_tile_target">Target</string>
+    <string name="skin_tile_sensitivity" comment="Short name of a small tile: the sensitivity found by autosens. Keep it short, at most 8 letters.">Sens.</string>
+    <string name="skin_tile_deltas" translatable="false">Δ15′ · Δ40′</string>
+    <string name="skin_time_range" comment="A time span on the graph, from one clock time to another, like 01:10–01:40.">%1$s–%2$s</string>
+    <string name="skin_two_values" comment="Two values in one line, like a profile name and how long it still runs, or two BG changes.">%1$s · %2$s</string>
+    <string name="skin_more_actions">More actions</string>
+    <string name="skin_tile_tbr">TBR</string>
+    <string name="skin_loop_title_at">Loop decision · %1$s</string>
+    <string name="skin_loop_why">Why</string>
+    <string name="skin_loop_smb" translatable="false">SMB</string>
+    <string name="skin_loop_inputs">Input data</string>
+    <string name="skin_loop_no_change">no change</string>
+    <string name="skin_loop_delta">Δ 5 min</string>
+    <string name="skin_loop_sensitivity">Sensitivity</string>
+    <string name="skin_loop_ratio">×%1$s</string>
+    <string name="skin_loop_none">No loop decision near this time</string>
+    <string name="skin_loop_constraints">Constraints</string>
+    <string name="skin_loop_brief" comment="Short line while the finger moves over the graph. 1: temp basal asked for (rate or percent). 2: SMB in units. SMB is a name, keep it.">TBR %1$s · SMB %2$s</string>
+    <string name="skin_loop_percent" translatable="false">%1$d%%</string>
+    <string name="skin_profile_now" comment="Profile sheet of the large main screen look: the profile running now. 1: profile name.">Now: %1$s</string>
+    <string name="skin_profile_percent_hint" comment="Profile sheet of the large main screen look, under the percent">Basal and the profile factors are multiplied by the percent.</string>
+    <string name="skin_profile_percent" comment="Profile sheet of the large main screen look: name over the percent of the profile">Percent</string>
+    <string name="skin_profile_no_end" comment="Profile sheet of the large main screen look: the profile switch has no end time">no end</string>
+    <string name="skin_profile_apply" comment="Profile sheet of the large main screen look: button that switches the profile. 1: percent, as 90%">Apply %1$s</string>
+    <string name="skin_carbs_needed" comment="Note on the COB tile of the large main screen look: carbs still needed. 1: grams.">+%1$d g</string>
+    <string name="skin_more_count" translatable="false">+%1$d</string>
+    <string name="skin_series_on_bg">On the BG graph</string>
+    <string name="skin_series_below">Graphs below</string>
+    <string name="skin_series_treatments">Boluses and carbs</string>
     <string name="a11y_notifications" comment="Screen-reader name of the notification button on the main screen. %1$d=number of notifications. Example: Notifications: 3">Notifications: %1$d</string>
     <string name="a11y_tt_none" comment="Screen-reader state of the temp target chip when no temp target is running; the chip then shows the profile target.">no temp target, profile target</string>
     <string name="a11y_tt_adjusted" comment="Screen-reader state of the temp target chip when the loop has changed the target; on screen this is only a colour.">adjusted by the loop</string>

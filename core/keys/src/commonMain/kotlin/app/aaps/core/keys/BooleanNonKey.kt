@@ -45,4 +45,9 @@ enum class BooleanNonKey(
     // with a key on each connection, which is also how a phone paired from a QR code says hello at all. Belongs to the
     // pairing.
     NsClientControlSecretReplaced("nsclient_control_secret_replaced", false, exportable = false),
+
+    // What the graph of the large main screen look shows, set from its own menu on the graph
+    OverviewSkinShowBasal("overview_skin_show_basal", true),
+    OverviewSkinShowTreatments("overview_skin_show_treatments", true),
+    OverviewSkinShowSmb("overview_skin_show_smb", true),
 }

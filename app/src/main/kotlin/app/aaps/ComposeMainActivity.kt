@@ -556,6 +556,8 @@ class ComposeMainActivity : MetroAppCompatActivity() {
                         pumpCommunicationStatus = pumpCommunicationStatus,
                         appName = stringResource(R.string.app_name),
                         onNavigate = { request -> handleNavigationRequest(request, navController) },
+                        profileSwitch = profileManagementViewModel,
+                        withProfileProtection = { action -> navigator(navController).guarded(ProtectionCheck.Protection.BOLUS, action) },
                         onSearchResultClick = { entry -> handleSearchResultClick(entry, navController) },
                         onNotificationActionClick = { notification -> handleNotificationAction(notification.id, navController) },
                         onQuickLaunchActionClick = { action -> handleQuickLaunchAction(action, navController) },

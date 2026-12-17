@@ -593,7 +593,7 @@ private fun PillItem(icon: ImageVector, text: String, color: Color, iconSize: Dp
 
 /** The running mode's name. */
 @Composable
-private fun RM.Mode.label(): String = stringResource(
+internal fun RM.Mode.label(): String = stringResource(
     when (this) {
         RM.Mode.CLOSED_LOOP, RM.Mode.RESUME -> CoreUiStrings.closedloop
         RM.Mode.OPEN_LOOP                   -> CoreUiStrings.openloop

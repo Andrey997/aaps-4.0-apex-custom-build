@@ -30,11 +30,19 @@ data class MainUiState(
     val showMaintenanceSheet: Boolean = false,
     // Profile state for top bar chip
     val profileName: String = "",
+    /** The name of the profile alone, without the percent, for a skin that shows the percent apart */
+    val profileOriginalName: String = "",
+    val profilePercentage: Int = 100,
+    /** How long a temporary profile switch still runs, empty when it has no end */
+    val profileRemaining: String = "",
     val profilePsId: Long = 0, // PS id that triggered current EPS (for scene override detection)
     val isProfileModified: Boolean = false,
     val profileProgress: Float = 0f, // 0-1 progress for temporary profile switch
     // TempTarget state for chip
     val tempTargetText: String = "",
+    /** The target alone and how long the temp target still runs, for a skin that shows them apart */
+    val tempTargetValue: String = "",
+    val tempTargetRemaining: String = "",
     val tempTargetState: TempTargetChipState = TempTargetChipState.None,
     val tempTargetProgress: Float = 0f, // 0-1 progress for active temp target
     val tempTargetReason: TT.Reason? = null, // TT reason for icon coloring
@@ -49,6 +57,8 @@ data class MainUiState(
     val tbrState: TbrState = TbrState.NONE,
     /** The TBR as a share of the profile basal, e.g. "140%", empty with no TBR */
     val tbrText: String = "",
+    /** The rate the pump gives now in U/h, null when not known */
+    val basalRate: Double? = null,
     /** Share of the TBR's time that has passed, 0 with no end */
     val tbrProgress: Float = 0f,
     // SMB enabled in APS preferences — drives a small triangle marker on the running-mode chip
