@@ -154,11 +154,13 @@ jobs:
           if [ "$WEAR" = "true" ]; then TASKS="$TASKS :wear:assemble${VARIANT}"; fi
           echo "FLAVOR=$FLAVOR" >> "$GITHUB_ENV"
           chmod +x gradlew
+          # The Kotlin compiler runs inside Gradle, so all compile workers share its heap. Eight
+          # workers ran out of 8 GB on the 16 GB runner; four with 10 GB leave room for the rest.
           ./gradlew $TASKS -PnoLeakCanary \
-            -Dorg.gradle.jvmargs="-Xmx8g -XX:+UseParallelGC -Xss4m" \
+            -Dorg.gradle.jvmargs="-Xmx10g -XX:+UseParallelGC -Xss4m" \
             -Dkotlin.daemon.jvm.options="-Xmx2g" \
             -Dkotlin.compiler.execution.strategy="in-process" \
-            -Dorg.gradle.workers.max=8 \
+            -Dorg.gradle.workers.max=4 \
             -Dorg.gradle.caching=true \
             -Pandroid.injected.signing.store.file="$KEYSTORE_FILE" \
             -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
