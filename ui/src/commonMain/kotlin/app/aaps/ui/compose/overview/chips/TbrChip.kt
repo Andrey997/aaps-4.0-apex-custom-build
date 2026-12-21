@@ -45,7 +45,7 @@ fun TbrChip(
     state: TbrState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    /** The TBR as a share of the profile basal, e.g. "140%". Empty with no TBR: then only the icon. */
+    /** The TBR as a share of the profile basal, e.g. "140%", or as a rate, e.g. "1.20 U/h". Empty with no TBR: then only the icon. */
     text: String = "",
     /** Share of the TBR's time that has passed, 0 with no end, see chipShade */
     progress: Float = 0f

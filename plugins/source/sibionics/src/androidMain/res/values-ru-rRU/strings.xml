@@ -120,4 +120,31 @@
     <string name="sibionics_reset_reminder_text">Примерно через %1$d ч сенсор дойдёт до точки сброса. Сбросьте его вовремя, чтобы он продолжил работать.</string>
     <string name="sibionics_reset_now">Сбросить сейчас</string>
     <string name="sibionics_reset_postpone">Отложить на 2 часа</string>
+    <string name="sibionics_glucose_alarm_section">Тревоги сахара</string>
+    <string name="sibionics_glucose_alarm_summary">Тревоги проверяют значение сахара, которое показывает AAPS, уже после калибровки. Они звучат как другие тревоги AAPS: громкость растёт постепенно, и звук идёт в беззвучном режиме, как задано в настройках тревог AAPS.</string>
+    <string name="sibionics_glucose_alarm_low">Тревога низкого сахара</string>
+    <string name="sibionics_glucose_alarm_high">Тревога высокого сахара</string>
+    <string name="sibionics_glucose_alarm_threshold">Звучит при %1$s</string>
+    <string name="sibionics_glucose_alarm_default_snooze">Кнопка «Отложить»</string>
+    <string name="sibionics_glucose_alarm_schedule">Расписание</string>
+    <string name="sibionics_glucose_alarm_schedule_off">Тревоги звучат в любое время</string>
+    <string name="sibionics_glucose_alarm_schedule_sound_inside">Тревоги звучат только в это время</string>
+    <string name="sibionics_glucose_alarm_schedule_quiet_inside">В это время тревоги молчат</string>
+    <string name="sibionics_glucose_alarm_from">С %1$s</string>
+    <string name="sibionics_glucose_alarm_to">До %1$s</string>
+    <string name="sibionics_glucose_alarm_all_off">Выключить все тревоги сахара на</string>
+    <string name="sibionics_glucose_alarm_all_off_until">Все тревоги сахара выключены до %1$s</string>
+    <string name="sibionics_glucose_alarm_turn_on">Включить сейчас</string>
+    <string name="sibionics_glucose_alarm_low_text">Низкий сахар: %1$s</string>
+    <string name="sibionics_glucose_alarm_high_text">Высокий сахар: %1$s</string>
+    <string name="sibionics_glucose_alarm_snooze">Отложить на %1$d мин</string>
+    <string name="sibionics_glucose_alarm_choose">Выбрать время</string>
+    <string name="sibionics_glucose_alarm_snooze_title">Отложить тревогу на</string>
+    <string name="sibionics_glucose_alarm_snoozed_until">Отложена до %1$s</string>
+    <plurals name="sibionics_minutes">
+        <item quantity="one">%1$d минута</item>
+        <item quantity="few">%1$d минуты</item>
+        <item quantity="many">%1$d минут</item>
+        <item quantity="other">%1$d минуты</item>
+    </plurals>
 </resources>

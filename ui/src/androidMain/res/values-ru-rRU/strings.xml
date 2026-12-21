@@ -232,7 +232,6 @@
     <string name="skin_profile_apply" comment="Profile sheet of the large main screen look: button that switches the profile. 1: percent, as 90%">Применить %1$s</string>
     <string name="skin_carbs_needed" comment="Note on the COB tile of the large main screen look: carbs still needed. 1: grams.">+%1$d г</string>
     <string name="skin_series_on_bg">На графике сахара</string>
-    <string name="skin_series_below">Графики ниже</string>
     <string name="skin_series_treatments">Болюсы и углеводы</string>
     <string name="a11y_notifications" comment="Screen-reader name of the notification button on the main screen. %1$d=number of notifications. Example: Notifications: 3">Уведомления: %1$d</string>
     <string name="a11y_tt_none" comment="Screen-reader state of the temp target chip when no temp target is running; the chip then shows the profile target.">нет временной цели, цель профиля</string>

@@ -130,7 +130,7 @@ internal fun LargeChart(context: SkinContext, selection: LargeChartSelection, vi
         shown.sortedByDescending { it.timestamp }.take(SPOKEN_VALUES).joinToString(", ") { formatBg(it.value) }
     )
     val onGraph = listOf(
-        SeriesToggle(stringResource(seriesName(SeriesType.PREDICTIONS)), palette.insulinStrong, showPredictions) {
+        SeriesToggle(stringResource(CoreUiStrings.graph_series_predictions), palette.insulinStrong, showPredictions) {
             vm.updateGraphConfig(graphConfig.withPredictions(!showPredictions))
         },
         SeriesToggle(stringResource(CoreUiStrings.basal), palette.basalLabel, showBasal) {
@@ -143,13 +143,6 @@ internal fun LargeChart(context: SkinContext, selection: LargeChartSelection, vi
             preferences.put(BooleanNonKey.OverviewSkinShowSmb, !showSmb)
         }
     )
-    val below = graphConfig.secondaryGraphs.map { it.series }
-    val belowToggles = BELOW_SERIES.map { type ->
-        val on = below.any { type in it }
-        SeriesToggle(stringResource(seriesName(type)), seriesColor(type, palette), on) {
-            vm.updateGraphConfig(graphConfig.withBelow(type, !on))
-        }
-    }
     Box(modifier = modifier.onSizeChanged { drawnHeight = it.height }) {
         Canvas(
             modifier = Modifier
@@ -219,14 +212,13 @@ internal fun LargeChart(context: SkinContext, selection: LargeChartSelection, vi
             height = heightPref.takeIf { it > 0 } ?: with(LocalDensity.current) { drawnHeight.toDp().value.roundToInt() },
             onHeightChange = { preferences.put(IntNonKey.OverviewSkinBgHeight, it) },
             onGraph = onGraph,
-            below = belowToggles,
             onDismiss = { editing = false }
         )
     }
 }
 
 /** The hour marks of the window: every hour, every 2 or 3 hours when the window is long. */
-private fun hourMarks(window: ChartWindow, dateUtil: DateUtil): List<Pair<Long, String>> {
+internal fun hourMarks(window: ChartWindow, dateUtil: DateUtil): List<Pair<Long, String>> {
     val step = when {
         window.end - window.start <= 6 * HOUR_MS  -> 1
         window.end - window.start <= 12 * HOUR_MS -> 2

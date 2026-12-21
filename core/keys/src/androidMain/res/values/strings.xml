@@ -297,6 +297,8 @@
     <string name="pref_title_app_color_scheme">App Color Scheme</string>
     <string name="pref_title_overview_skin">Main screen look</string>
     <string name="pref_summary_overview_skin">How the main screen shows your data. All looks have the same functions.</string>
+    <string name="pref_title_overview_tbr_in_units">Temp basal in U/h</string>
+    <string name="pref_summary_overview_tbr_in_units">The temp basal on the main screen as a rate in U/h. When off, as a share of the profile basal in %.</string>
     <string name="overview_skin_standard">Standard</string>
     <string name="overview_skin_large">Custom</string>
     <string name="pref_dark_theme">Dark theme</string>

@@ -114,4 +114,29 @@
     <string name="sibionics_reset_reminder_text">The sensor reaches its reset point in about %1$d hours. Reset it in time to keep it running.</string>
     <string name="sibionics_reset_now">Reset now</string>
     <string name="sibionics_reset_postpone">Postpone 2 hours</string>
+    <string name="sibionics_glucose_alarm_section">Glucose alarms</string>
+    <string name="sibionics_glucose_alarm_summary">The alarms check the glucose value AAPS shows, after AAPS calibration. They sound like other AAPS alarms: the volume grows step by step and they sound in silent mode, as the AAPS alert settings say.</string>
+    <string name="sibionics_glucose_alarm_low">Low glucose alarm</string>
+    <string name="sibionics_glucose_alarm_high">High glucose alarm</string>
+    <string name="sibionics_glucose_alarm_threshold" comment="%1$s is a glucose value with its unit">Sounds at %1$s</string>
+    <string name="sibionics_glucose_alarm_default_snooze">Snooze button</string>
+    <string name="sibionics_glucose_alarm_schedule">Schedule</string>
+    <string name="sibionics_glucose_alarm_schedule_off">Alarms sound at any time</string>
+    <string name="sibionics_glucose_alarm_schedule_sound_inside">Alarms sound only in this time</string>
+    <string name="sibionics_glucose_alarm_schedule_quiet_inside">Alarms are quiet in this time</string>
+    <string name="sibionics_glucose_alarm_from" comment="%1$s is a time of day">From %1$s</string>
+    <string name="sibionics_glucose_alarm_to" comment="%1$s is a time of day">To %1$s</string>
+    <string name="sibionics_glucose_alarm_all_off">Turn all glucose alarms off for</string>
+    <string name="sibionics_glucose_alarm_all_off_until" comment="%1$s is a time of day">All glucose alarms are off until %1$s</string>
+    <string name="sibionics_glucose_alarm_turn_on">Turn on now</string>
+    <string name="sibionics_glucose_alarm_low_text" comment="%1$s is a glucose value with its unit">Low glucose: %1$s</string>
+    <string name="sibionics_glucose_alarm_high_text" comment="%1$s is a glucose value with its unit">High glucose: %1$s</string>
+    <string name="sibionics_glucose_alarm_snooze" comment="Button. %1$d is a number of minutes">Snooze %1$d min</string>
+    <string name="sibionics_glucose_alarm_choose">Choose time</string>
+    <string name="sibionics_glucose_alarm_snooze_title">Snooze this alarm for</string>
+    <string name="sibionics_glucose_alarm_snoozed_until" comment="%1$s is a time of day">Snoozed until %1$s</string>
+    <plurals name="sibionics_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
 </resources>

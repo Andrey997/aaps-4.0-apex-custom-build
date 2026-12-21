@@ -801,7 +801,7 @@ internal fun withSecondaryGraphHeight(config: GraphConfig, index: Int, expectedS
 
 /** Generate a short label from the series types in a graph (e.g., "IOB", "COB", "BGI / DEV") */
 @Composable
-private fun seriesListLabel(seriesList: List<SeriesType>): String {
+internal fun seriesListLabel(seriesList: List<SeriesType>): String {
     val names = seriesList.map { stringResource(seriesShortNameId(it)) }
     return names.joinToString(" / ")
 }

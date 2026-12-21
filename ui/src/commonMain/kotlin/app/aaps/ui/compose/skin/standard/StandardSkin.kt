@@ -208,7 +208,7 @@ private fun StandardSkinContent(context: SkinContext, modifier: Modifier) {
                     runningModeProgress = context.uiState.runningModeProgress,
                     runningModeRecordId = context.uiState.runningModeRecordId,
                     tbrState = context.uiState.tbrState,
-                    tbrText = context.uiState.tbrText,
+                    tbrText = tbrChipText(context),
                     tbrProgress = context.uiState.tbrProgress,
                     smbEnabled = context.uiState.smbEnabled,
                     isSimpleMode = context.uiState.isSimpleMode,

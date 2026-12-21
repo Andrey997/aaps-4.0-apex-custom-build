@@ -137,6 +137,7 @@ internal fun SibionicsSettingsBlocks(plugin: SibionicsPlugin, record: SibionicsR
         }
     }
 
+    SibionicsGlucoseAlarmBlock(plugin)
     EndAlarmBlock(plugin)
     if (record?.variant == SibionicsConstants.Variant.SIBIONICS2) AutoResetBlock(plugin)
 }
@@ -198,7 +199,7 @@ private fun AutoResetBlock(plugin: SibionicsPlugin) {
 }
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,

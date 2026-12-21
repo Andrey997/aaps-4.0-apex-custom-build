@@ -45,6 +45,8 @@
     <string name="pref_summary_aps_use_smb">Включить супер-микроболюс (SMB). SMB немедленно вводит инсулин в ответ на рост глюкозы крови.</string>
     <string name="pref_title_aps_use_smb_with_high_tt">Включить SMB при высокой временной цели</string>
     <string name="pref_summary_aps_use_smb_with_high_tt">Разрешить SMB, когда активна высокая временная цель.</string>
+    <string name="pref_title_always_promote_advanced_filtering">Доверять любому источнику глюкозы для SMB</string>
+    <string name="pref_summary_always_promote_advanced_filtering">Разрешить микроболюсы при любом источнике глюкозы. Обычно AAPS разрешает их только от источников, которые сами фильтруют свой шум: шумное значение может запросить инсулин, который, как покажет следующее значение, был не нужен. Включайте, только если уверены, что ваш источник достаточно ровный.</string>
     <string name="pref_title_aps_use_smb_always">Всегда включать SMB</string>
     <string name="pref_summary_aps_use_smb_always">Включать SMB при любых условиях независимо от болюса или COB.</string>
     <string name="pref_title_aps_use_smb_with_cob">Включить SMB при наличии COB</string>
@@ -258,6 +260,8 @@
     <string name="pref_title_app_color_scheme">Цветовая схема</string>
     <string name="pref_title_overview_skin">Вид главного экрана</string>
     <string name="pref_summary_overview_skin">Как главный экран показывает данные. Функции во всех видах одинаковые.</string>
+    <string name="pref_title_overview_tbr_in_units">ВБС в Ед/ч</string>
+    <string name="pref_summary_overview_tbr_in_units">ВБС на главном экране — скоростью в Ед/ч. Если выключено — долей базала профиля в %.</string>
     <string name="overview_skin_standard">Стандартный</string>
     <string name="overview_skin_large">Кастомный</string>
     <string name="pref_dark_theme">Тёмная тема</string>

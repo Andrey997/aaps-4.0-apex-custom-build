@@ -251,7 +251,6 @@
     <string name="skin_carbs_needed" comment="Note on the COB tile of the large main screen look: carbs still needed. 1: grams.">+%1$d g</string>
     <string name="skin_more_count" translatable="false">+%1$d</string>
     <string name="skin_series_on_bg">On the BG graph</string>
-    <string name="skin_series_below">Graphs below</string>
     <string name="skin_series_treatments">Boluses and carbs</string>
     <string name="a11y_notifications" comment="Screen-reader name of the notification button on the main screen. %1$d=number of notifications. Example: Notifications: 3">Notifications: %1$d</string>
     <string name="a11y_tt_none" comment="Screen-reader state of the temp target chip when no temp target is running; the chip then shows the profile target.">no temp target, profile target</string>

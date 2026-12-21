@@ -14,6 +14,8 @@ import app.aaps.core.interfaces.notifications.NotificationHolder
 import app.aaps.core.interfaces.notifications.NotificationId
 import app.aaps.core.interfaces.notifications.NotificationLevel
 import app.aaps.core.interfaces.notifications.NotificationManager
+import app.aaps.core.interfaces.resources.TextResolver
+import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.interfaces.ui.IconsProvider
 import app.aaps.core.keys.BooleanKey
 import app.aaps.core.keys.interfaces.Preferences
@@ -31,6 +33,7 @@ import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
@@ -53,6 +56,7 @@ class AndroidSystemNotificationPlatformTest {
     private val alarmSoundPlayer: AlarmSoundPlayer = mock()
     private val notificationHolder: NotificationHolder = mock()
     private val iconsProvider: IconsProvider = mock()
+    private val textResolver: TextResolver = mock()
 
     private lateinit var sut: AndroidSystemNotificationPlatform
 
@@ -67,7 +71,8 @@ class AndroidSystemNotificationPlatformTest {
             iconsProvider = iconsProvider,
             notificationHolder = { notificationHolder },
             alarmNotificationManager = { alarmNotificationManager },
-            alarmSoundPlayer = { alarmSoundPlayer }
+            alarmSoundPlayer = { alarmSoundPlayer },
+            textResolver = { textResolver }
         )
     }
 
@@ -98,7 +103,8 @@ class AndroidSystemNotificationPlatformTest {
             title = eq("Urgent"),
             body = eq("text"),
             urgent = eq(true),
-            deleteIntent = deleteIntentCaptor.capture()
+            deleteIntent = deleteIntentCaptor.capture(),
+            actions = eq(emptyList())
         )
         verify(preferences, never()).get(any<BooleanKey>())
 
@@ -113,8 +119,42 @@ class AndroidSystemNotificationPlatformTest {
         sut.show(notification(NotificationLevel.URGENT, sound = AlarmSound.URGENT_ALARM, actions = listOf(mock())), "Urgent")
 
         verify(alarmNotificationManager).postSilentAlarmNotification(
-            notificationKey = eq(42), title = eq("Urgent"), body = eq("text"), urgent = eq(true), deleteIntent = isNull()
+            notificationKey = eq(42), title = eq("Urgent"), body = eq("text"), urgent = eq(true), deleteIntent = isNull(), actions = any()
         )
+    }
+
+    @Test
+    fun `the buttons of an urgent alarm are in the shade and run the same action`() {
+        // Muted from a watch or the shade, the alarm can still be snoozed from the shade.
+        var dismissed: Int? = null
+        var ran = 0
+        sut.onDismissed { dismissed = it }
+        val snooze = NotificationAction(TextRef.Literal("Snooze")) { ran++ }
+        whenever(textResolver.gs(TextRef.Literal("Snooze"))).thenReturn("Snooze")
+        sut.show(notification(NotificationLevel.URGENT, sound = AlarmSound.URGENT_ALARM, actions = listOf(snooze)), "Urgent")
+
+        val buttons = argumentCaptor<List<Pair<String, PendingIntent>>>()
+        verify(alarmNotificationManager).postSilentAlarmNotification(
+            notificationKey = eq(42), title = eq("Urgent"), body = eq("text"), urgent = eq(true), deleteIntent = isNull(), actions = buttons.capture()
+        )
+        val (label, intent) = buttons.firstValue.single()
+        assertThat(label).isEqualTo("Snooze")
+
+        Robolectric.buildActivity(NotificationActionActivity::class.java, shadowOf(intent).savedIntent).create()
+        assertThat(ran).isEqualTo(1)
+        assertThat(dismissed).isEqualTo(42)
+    }
+
+    @Test
+    fun `a button of an alarm that is gone does nothing`() {
+        var ran = 0
+        sut.show(notification(NotificationLevel.URGENT, sound = AlarmSound.URGENT_ALARM, actions = listOf(NotificationAction(TextRef.Literal("Snooze")) { ran++ })), "Urgent")
+        val buttons = argumentCaptor<List<Pair<String, PendingIntent>>>()
+        verify(alarmNotificationManager).postSilentAlarmNotification(any(), any(), any(), any(), anyOrNull(), buttons.capture())
+        sut.cancel(42)
+
+        Robolectric.buildActivity(NotificationActionActivity::class.java, shadowOf(buttons.firstValue.single().second).savedIntent).create()
+        assertThat(ran).isEqualTo(0)
     }
 
     @Test
@@ -123,7 +163,7 @@ class AndroidSystemNotificationPlatformTest {
 
         sut.show(notification(NotificationLevel.NORMAL), "Info")
 
-        verify(alarmNotificationManager, never()).postSilentAlarmNotification(any(), any(), any(), any(), anyOrNull())
+        verify(alarmNotificationManager, never()).postSilentAlarmNotification(any(), any(), any(), any(), anyOrNull(), any())
     }
 
     @Test
@@ -133,7 +173,7 @@ class AndroidSystemNotificationPlatformTest {
 
         sut.show(notification(NotificationLevel.NORMAL, actions = listOf(mock())), "Info")
 
-        verify(alarmNotificationManager, never()).postSilentAlarmNotification(any(), any(), any(), any(), anyOrNull())
+        verify(alarmNotificationManager, never()).postSilentAlarmNotification(any(), any(), any(), any(), anyOrNull(), any())
     }
 
     @Test
@@ -144,7 +184,7 @@ class AndroidSystemNotificationPlatformTest {
 
         sut.show(notification(NotificationLevel.URGENT), "Urgent")
 
-        verify(alarmNotificationManager, never()).postSilentAlarmNotification(any(), any(), any(), any(), anyOrNull())
+        verify(alarmNotificationManager, never()).postSilentAlarmNotification(any(), any(), any(), any(), anyOrNull(), any())
     }
 
     @Test

@@ -7,4 +7,15 @@
          here, in the module that makes the call: it used to reach the app only through :pump:eopatch,
          so aapsclient builds never had it. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <application>
+        <!-- Runs a button of an alarm in the shade and closes; see NotificationActionActivity. -->
+        <activity
+            android:name=".notifications.NotificationActionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
 </manifest>

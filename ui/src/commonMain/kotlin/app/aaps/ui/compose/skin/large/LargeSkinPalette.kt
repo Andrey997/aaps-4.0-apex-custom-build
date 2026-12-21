@@ -41,9 +41,6 @@ internal data class LargeSkinPalette(
     val insulinStrong: Color,
     /** The carbs triangle on the graph. */
     val carbsStrong: Color,
-    /** The insulin activity and the BGI lines on the graphs below the BG graph. */
-    val activity: Color,
-    val bgi: Color,
     val accent: Color,
     val onAccent: Color
 )
@@ -71,8 +68,6 @@ private val DarkPalette = LargeSkinPalette(
     insulin = Color(0xFF90CAF9),
     insulinStrong = Color(0xFF64B5F6),
     carbsStrong = Color(0xFFFFB74D),
-    activity = Color(0xFFF48FB1),
-    bgi = Color(0xFFB39DDB),
     accent = Color(0xFF75E9FF),
     onAccent = Color(0xFF090D0E)
 )
@@ -99,8 +94,6 @@ private val LightPalette = LargeSkinPalette(
     insulin = Color(0xFF2563EB),
     insulinStrong = Color(0xFF2563EB),
     carbsStrong = Color(0xFFF59E0B),
-    activity = Color(0xFFDB2777),
-    bgi = Color(0xFF7C3AED),
     accent = Color(0xFF2563EB),
     onAccent = Color(0xFFFFFFFF)
 )

@@ -1,6 +1,7 @@
 package app.aaps.plugins.source.sibionics
 
 import android.content.Context
+import app.aaps.core.data.iob.InMemoryGlucoseValue
 import app.aaps.core.data.model.GV
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.SourceSensor
@@ -20,6 +21,7 @@ import app.aaps.core.interfaces.plugin.ActivePlugin
 import app.aaps.core.interfaces.plugin.PluginBase
 import app.aaps.core.interfaces.plugin.PluginBaseWithPreferences
 import app.aaps.core.interfaces.plugin.PluginDescription
+import app.aaps.core.interfaces.profile.ProfileUtil
 import app.aaps.core.interfaces.resources.TextResolver
 import app.aaps.core.interfaces.source.BgSource
 import app.aaps.core.keys.BooleanKey
@@ -59,6 +61,7 @@ class SibionicsPlugin(
     private val aapsNotifications: NotificationManager,
     private val persistenceLayer: PersistenceLayer,
     private val activePlugin: ActivePlugin,
+    private val profileUtil: ProfileUtil,
 ) : PluginBaseWithPreferences(
     PluginDescription()
         .mainType(PluginType.BGSOURCE)
@@ -108,6 +111,22 @@ class SibionicsPlugin(
     /** The end of the sensor the alarm was already shown for, so it sounds once. */
     @Volatile
     private var endAlarmShownForMs = 0L
+    /** The low and high glucose alarms. */
+    internal val glucoseAlarms = SibionicsGlucoseAlarms(
+        prefs = prefs,
+        notifications = aapsNotifications,
+        alarmText = { kind, mgdl ->
+            val text = if (kind == SibionicsGlucoseAlarmKind.LOW) R.string.sibionics_glucose_alarm_low_text else R.string.sibionics_glucose_alarm_high_text
+            context.getString(text, profileUtil.fromMgdlToStringWithUnits(mgdl))
+        },
+        openSnoozeChoice = { kind -> SibionicsSnoozeActivity.open(context, kind) },
+    )
+
+    internal fun glucoseUnits(): GlucoseUnit = profileUtil.units
+
+    /** A glucose value in mg/dL as text in the user's units, with the unit. */
+    internal fun glucoseText(mgdl: Int): String = profileUtil.fromMgdlToStringWithUnits(mgdl.toDouble())
+
     private var cgmInsertChannel: Channel<CgmBatch>? = null
     private var cgmInsertJob: Job? = null
 
@@ -141,11 +160,26 @@ class SibionicsPlugin(
                     // Head-of-line blocking: after a failed batch no later checkpoint may jump over
                     // it, or a restart would never re-serve the missing minutes.
                     if (!commitBlocked) batch.onCommitted()
+                    checkGlucoseAlarms(batch.readings)
                 } else {
                     commitBlocked = true
                 }
             }
         }
+    }
+
+    /**
+     * Only the newest value counts: an older one in the same batch is history the sensor sent late.
+     * The alarm checks the value AAPS shows, so the active AAPS calibration is applied first.
+     */
+    private suspend fun checkGlucoseAlarms(readings: List<SibionicsBleManager.EmittedReading>) {
+        val newest = readings.maxByOrNull { it.sampleMs } ?: return
+        runCatching {
+            val reading = InMemoryGlucoseValue(timestamp = newest.sampleMs, value = newest.glucoseMgdl.toDouble(), sourceSensor = SourceSensor.SIBIONICS_NATIVE)
+            val shown = activePlugin.activeCalibration.calibrate(mutableListOf(reading)).firstOrNull()?.calibratedOrValue ?: reading.value
+            glucoseAlarms.onGlucose(newest.sampleMs, shown)
+        }
+            .onFailure { aapsLogger.error(LTag.BGSOURCE, "Sibionics: glucose alarm check failed", it) }
     }
 
     internal fun handleReadings(
@@ -175,6 +209,8 @@ class SibionicsPlugin(
         super.onStart()
         if (!isEnabled()) return
         SibionicsLogBridge.install(aapsLogger)
+        SibionicsSnoozeActivity.prefs = prefs
+        SibionicsSnoozeActivity.alarms = glucoseAlarms
         consumePairingRequest()
         SibionicsPairingRequest.onSubmitted = { onPairingSubmitted() }
         startCgmInsertConsumer()
@@ -222,6 +258,8 @@ class SibionicsPlugin(
             NotificationId.SIBIONICS_SENSOR_ERROR,
             NotificationId.SIBIONICS_SENSOR_EXPIRED,
             NotificationId.SIBIONICS_RESET_REMINDER,
+            NotificationId.SIBIONICS_LOW_GLUCOSE,
+            NotificationId.SIBIONICS_HIGH_GLUCOSE,
         ).forEach { aapsNotifications.dismiss(it) }
         sensorBatteryLevel = -1
         mutableLastReadingMs.value = 0L
@@ -329,6 +367,8 @@ class SibionicsPlugin(
         cgmInsertJob = null
         driverListener = null
         SibionicsLogBridge.uninstall()
+        SibionicsSnoozeActivity.alarms = null
+        glucoseAlarms.dismissAll()
         super.onStop()
     }
 

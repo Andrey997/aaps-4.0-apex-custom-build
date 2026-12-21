@@ -48,7 +48,13 @@ with an error.
    **I understand my workflows, go ahead and enable them**.
 3. On the left pick **Build APK**.
 4. On the right press **Run workflow**. A small window opens:
-   - **App to build** — leave `aaps`. This is the full app with the loop.
+   - **App to build** — what to build:
+     - `aaps` — the full app with the loop (the default);
+     - `aapsclient` — the client: it shows the data of another AAPS through Nightscout
+       and runs no loop;
+     - `aapsclient2` — a second client with another package name, to follow two people
+       on one phone;
+     - `pumpcontrol` — pump control with no loop.
    - **Build the watch app too** — clear the box if you have no watch. The build is faster.
 5. Press the green **Run workflow**.
 
@@ -63,6 +69,9 @@ A red cross means an error, see "If it did not work".
 4. Open the downloaded file and allow the install.
 
 The file `wear-aaps-….apk` is the watch app. It goes to the watch, not to the phone.
+
+For the client the files are `aapsclient-4.0.1-apex-….apk` and `wear-aapsclient-….apk`.
+The client has its own package name: it installs next to AAPS and does not replace it.
 
 ## Before the install: if AAPS is already on the phone
 
@@ -131,7 +140,9 @@ The base is [AndroidAPS 4.0.1](https://github.com/nightscout/AndroidAPS). Added:
 - **Sibionics** — a direct link to Sibionics sensors with no other app
   (module `plugins/source/sibionics`), with the sensor's own calibration. While another
   calibration plugin is selected in AAPS, the Sibionics calibration is paused and the plugin
-  screen says so: two calibrations are never added up.
+  screen says so: two calibrations are never added up. Low and high glucose alarms: each has
+  its own threshold and snooze time, the plugin screen snoozes them and ends a snooze, and one
+  schedule says when they may sound. They are urgent AAPS alarms with sound, and off by default.
 - **JugglucoNG calibration** — the calibration algorithms of JugglucoNG as an AAPS calibration
   plugin (module `plugins/calibration`). Its own screen with the calibration points, and a notice
   about the gap after a sensor change. The correction is kept within ±3 mmol/L (54 mg/dL);
@@ -144,8 +155,17 @@ The base is [AndroidAPS 4.0.1](https://github.com/nightscout/AndroidAPS). Added:
     grows with the dose; the basal on its own scale with the highest rate written on it;
   - a belt of events under the graph: profile switch, cannula and sensor change, notes,
     exercise, loop mode; a tap shows a card with the details;
+  - the graphs below the main one follow the rules of the standard screen: up to two series a
+    graph, the second with its own scale on the right, the same colours and lines, the pencil
+    and "Add graph";
   - the loop decision on a long press on the graph, the profile sheet with an edit button;
   - your own quick launch buttons at the bottom.
+- **Temp basal in U/h** — the standard main screen can show the temp basal as a rate in U/h
+  instead of %: Settings → "Temp basal in U/h", next to "Main screen look".
+- **Urgent alarms in the shade** — the buttons of an urgent alarm are in its notification too,
+  with no need to open the app.
+- **Client and other apps** — the **Build APK** button builds not only AAPS, but also the client
+  AAPSClient (and a second one, AAPSClient2) and PumpControl, each with its watch app, see step 3.
 - **Russian translation** — extended and fixed; the objective questions are translated.
 - **Glucose sources** — the user can vouch for a source that AAPS does not know.
 - **RileyLink** — the RileyLink battery is shown next to the pump battery.

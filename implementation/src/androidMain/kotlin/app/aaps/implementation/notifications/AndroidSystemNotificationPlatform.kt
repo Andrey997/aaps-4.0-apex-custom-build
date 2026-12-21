@@ -19,6 +19,7 @@ import app.aaps.core.interfaces.notifications.NotificationHolder
 import app.aaps.core.interfaces.notifications.NotificationLevel
 import app.aaps.core.interfaces.notifications.NotificationManager
 import app.aaps.core.interfaces.notifications.SystemNotificationPlatform
+import app.aaps.core.interfaces.resources.TextResolver
 import app.aaps.core.interfaces.ui.IconsProvider
 import app.aaps.core.keys.BooleanKey
 import app.aaps.core.keys.interfaces.Preferences
@@ -49,7 +50,8 @@ class AndroidSystemNotificationPlatform(
     // when a notification is actually shown or silenced.
     private val notificationHolder: () -> NotificationHolder,
     private val alarmNotificationManager: () -> AlarmNotificationManager,
-    private val alarmSoundPlayer: () -> AlarmSoundPlayer
+    private val alarmSoundPlayer: () -> AlarmSoundPlayer,
+    private val textResolver: () -> TextResolver
 ) : SystemNotificationPlatform {
 
     /** instanceKey of the alarm currently owning [AlarmSoundPlayer.OWNER_INTERNAL], null when silent. */
@@ -92,7 +94,8 @@ class AndroidSystemNotificationPlatform(
                 title = title,
                 body = notification.text,
                 urgent = true,
-                deleteIntent = if (notification.actions.isEmpty()) deleteIntent(notification.instanceKey) else null
+                deleteIntent = if (notification.actions.isEmpty()) deleteIntent(notification.instanceKey) else null,
+                actions = shadeButtons(notification)
             )
         } else if (preferences.get(BooleanKey.AlertUrgentAsAndroidNotification) && notification.actions.isEmpty()) {
             raiseSystemNotification(notification, title)
@@ -100,6 +103,7 @@ class AndroidSystemNotificationPlatform(
     }
 
     override fun cancel(instanceKey: Int) {
+        NotificationActionActivity.forget(instanceKey)
         // Harmless when this key never carried a sound - the alarm manager only tracks the ones it posted.
         alarmNotificationManager().cancelSoundAlarm(instanceKey)
         notificationManager.cancel(instanceKey)
@@ -178,6 +182,20 @@ class AndroidSystemNotificationPlatform(
         // twice that is the same number as before (instanceKey == id.ordinal); for the few that can, it
         // is what stops a second one replacing the first in the tray.
         notificationManager.notify(n.instanceKey, builder.build())
+    }
+
+    /**
+     * The buttons of [n] for the shade. Each opens [NotificationActionActivity], which runs the same
+     * action as the button on the card in the app. An activity and not a broadcast: since Android 12 a
+     * broadcast from a notification may not open a screen, and an action can need one.
+     */
+    private fun shadeButtons(n: AapsNotification): List<Pair<String, PendingIntent>> {
+        if (n.actions.isEmpty()) return emptyList()
+        NotificationActionActivity.remember(n.instanceKey, n.actions) { dismissCallback?.invoke(it) }
+        // Android shows at most three buttons on a notification.
+        return n.actions.take(3).mapIndexed { index, action ->
+            textResolver().gs(action.buttonText) to NotificationActionActivity.intent(context, n.instanceKey, index)
+        }
     }
 
     private fun deleteIntent(instanceKey: Int): PendingIntent {

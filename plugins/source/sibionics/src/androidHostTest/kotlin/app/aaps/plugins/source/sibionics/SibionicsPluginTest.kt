@@ -14,6 +14,7 @@ import app.aaps.core.interfaces.logging.AAPSLogger
 import app.aaps.core.interfaces.notifications.NotificationId
 import app.aaps.core.interfaces.notifications.NotificationManager
 import app.aaps.core.interfaces.plugin.ActivePlugin
+import app.aaps.core.interfaces.profile.ProfileUtil
 import app.aaps.core.interfaces.resources.TextResolver
 import app.aaps.plugins.source.sibionics.keys.SibionicsAdvancedBooleanKey
 import app.aaps.plugins.source.sibionics.keys.SibionicsAdvancedDoubleKey
@@ -51,6 +52,7 @@ class SibionicsPluginTest {
             mock(NotificationManager::class.java),
             persistenceLayer,
             mock(ActivePlugin::class.java),
+            mock(ProfileUtil::class.java),
         )
 
     private fun sensorChange(timestamp: Long): TE =
@@ -188,6 +190,7 @@ class SibionicsPluginTest {
             notifications,
             mock(PersistenceLayer::class.java),
             mock(ActivePlugin::class.java),
+            mock(ProfileUtil::class.java),
         )
 
         plugin.forgetSensor()

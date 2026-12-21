@@ -29,9 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.aaps.core.interfaces.overview.graph.GraphConfig
-import app.aaps.core.interfaces.overview.graph.SecondaryGraph
 import app.aaps.core.interfaces.overview.graph.SeriesType
-import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.NumberInputRow
 import app.aaps.core.ui.compose.stringResource
@@ -45,8 +43,8 @@ import app.aaps.ui.compose.overview.graphs.withSecondaryGraphHeight
 internal class SeriesToggle(val name: String, val color: Color, val on: Boolean, val onToggle: () -> Unit)
 
 /**
- * The pencil of the BG graph and its sheet, as in the standard look: the height of the graph, what the graph shows
- * and which graphs are under it. A tap on a chip changes it and keeps the sheet open.
+ * The pencil of the BG graph and its sheet, as in the standard look: the height of the graph and what the graph shows.
+ * The graphs under it have their own pencils and "Add graph". A tap on a chip changes it and keeps the sheet open.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -54,7 +52,6 @@ internal fun LargeBgEditSheet(
     height: Int,
     onHeightChange: (Int) -> Unit,
     onGraph: List<SeriesToggle>,
-    below: List<SeriesToggle>,
     onDismiss: () -> Unit
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
@@ -78,8 +75,6 @@ internal fun LargeBgEditSheet(
                 )
                 SheetSection(stringResource(UiStrings.skin_series_on_bg))
                 SeriesChips(onGraph)
-                SheetSection(stringResource(UiStrings.skin_series_below))
-                SeriesChips(below)
                 Spacer(Modifier.height(16.dp))
             }
         }
@@ -122,68 +117,9 @@ private fun SeriesChips(toggles: List<SeriesToggle>) {
 internal const val MIN_BG_HEIGHT_DP = 150
 private const val MAX_BG_HEIGHT_DP = 700
 
-/** The graphs that can be put under the BG graph, in the order of the menu. */
-internal val BELOW_SERIES = listOf(
-    SeriesType.DEVIATIONS,
-    SeriesType.IOB,
-    SeriesType.COB,
-    SeriesType.ACTIVITY,
-    SeriesType.BGI,
-    SeriesType.SENSITIVITY,
-    SeriesType.ABS_IOB,
-    SeriesType.VAR_SENSITIVITY,
-    SeriesType.DEV_SLOPE,
-    SeriesType.HEART_RATE,
-    SeriesType.STEPS
-)
-
-/**
- * The graph settings with [type] turned on or off under the BG graph. On adds a graph of its own, while there is
- * room for one more; off takes it out of every graph and drops a graph left empty.
- */
-internal fun GraphConfig.withBelow(type: SeriesType, on: Boolean): GraphConfig =
-    if (on) {
-        if (secondaryGraphs.size >= GraphConfig.MAX_SECONDARY_GRAPHS) this
-        else copy(secondaryGraphs = secondaryGraphs + SecondaryGraph(listOf(type)))
-    } else {
-        copy(secondaryGraphs = secondaryGraphs.map { it.copy(series = it.series - type) }.filter { it.series.isNotEmpty() })
-    }
-
 /** The graph settings with the predictions on the BG graph turned on or off. */
 internal fun GraphConfig.withPredictions(on: Boolean): GraphConfig =
     copy(bgOverlays = if (on) (bgOverlays + SeriesType.PREDICTIONS).distinct() else bgOverlays - SeriesType.PREDICTIONS)
-
-/** The full name of a series for the menu, as the standard graph settings name it. */
-internal fun seriesName(type: SeriesType): TextRef = when (type) {
-    SeriesType.IOB             -> CoreUiStrings.graph_series_iob
-    SeriesType.ABS_IOB         -> CoreUiStrings.graph_series_abs_insulin
-    SeriesType.COB             -> CoreUiStrings.graph_series_cob
-    SeriesType.BGI             -> CoreUiStrings.graph_series_bgi
-    SeriesType.DEVIATIONS      -> CoreUiStrings.graph_series_deviations
-    SeriesType.SENSITIVITY     -> CoreUiStrings.graph_series_sensitivity
-    SeriesType.VAR_SENSITIVITY -> CoreUiStrings.graph_series_variable_sens
-    SeriesType.DEV_SLOPE       -> CoreUiStrings.graph_series_deviation_slope
-    SeriesType.HEART_RATE      -> CoreUiStrings.graph_series_heart_rate
-    SeriesType.STEPS           -> CoreUiStrings.graph_series_steps
-    SeriesType.ACTIVITY        -> CoreUiStrings.graph_series_activity
-    SeriesType.PREDICTIONS     -> CoreUiStrings.graph_series_predictions
-}
-
-/** The colour a series is drawn in, on its strip and in the menu. */
-internal fun seriesColor(type: SeriesType, palette: LargeSkinPalette): Color = when (type) {
-    SeriesType.IOB             -> palette.insulinStrong
-    SeriesType.ABS_IOB         -> palette.insulin
-    SeriesType.COB             -> palette.carbsStrong
-    SeriesType.ACTIVITY        -> palette.activity
-    SeriesType.BGI             -> palette.bgi
-    SeriesType.DEVIATIONS,
-    SeriesType.STEPS           -> palette.inRange
-    SeriesType.SENSITIVITY,
-    SeriesType.VAR_SENSITIVITY -> palette.textSecondary
-    SeriesType.DEV_SLOPE       -> palette.high
-    SeriesType.HEART_RATE      -> palette.low
-    SeriesType.PREDICTIONS     -> palette.insulinStrong
-}
 
 /**
  * The settings of graph [index] under the BG graph: the sheet of the standard look, with its series, its height and
@@ -204,13 +140,7 @@ internal fun LargeGraphEditSheet(vm: GraphViewModel, index: Int, onDismiss: () -
         },
         onToggle = { type ->
             val graphs = graphConfig.secondaryGraphs.toMutableList()
-            val current = graphs[index].series.toMutableList()
-            if (type in current) {
-                current.remove(type)
-            } else {
-                current.add(type)
-                if (current.size > 2) current.removeAt(0)
-            }
+            val current = withToggled(graphs[index].series, type)
             if (current.isEmpty()) {
                 graphs.removeAt(index)
                 onDismiss()
