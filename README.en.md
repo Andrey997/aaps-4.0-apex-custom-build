@@ -61,6 +61,10 @@ with an error.
 A line with a yellow circle shows up: the build is running. A green tick means it is done.
 A red cross means an error, see "If it did not work".
 
+**Build one app at a time.** Start the next build (the client, PumpControl) only when the one
+before it has finished. While one build runs, only one more can wait: if you start another one,
+GitHub cancels the waiting one, and its app is not built.
+
 ### Step 4. Download and install
 
 1. **On the phone** open the main page of your copy.
