@@ -194,3 +194,8 @@ English: [README.en.md](README.en.md)
 
 GNU AGPL-3.0, как у AndroidAPS: [LICENSE.txt](LICENSE.txt). Части, взятые из Juggluco
 и JugglucoNG, идут под GPL-3.0 и входят в общую сборку на условиях AGPL-3.0.
+
+## Благодарности
+
+- **@JetFoxy, @Lisabeta, @AleksandrSmolkov** — за помощь в разработке.
+- **@ivalkou** — за доработку протокола обмена до вменяемого состояния.

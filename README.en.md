@@ -197,3 +197,8 @@ The base is [AndroidAPS 4.0.1](https://github.com/nightscout/AndroidAPS). Added:
 
 GNU AGPL-3.0, as AndroidAPS: [LICENSE.txt](LICENSE.txt). The parts taken from Juggluco and
 JugglucoNG are under GPL-3.0 and go into the combined build on the terms of AGPL-3.0.
+
+## Thanks
+
+- **@JetFoxy, @Lisabeta, @AleksandrSmolkov** — for their help with the development.
+- **@ivalkou** — for bringing the exchange protocol to a usable state.
